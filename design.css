@@ -439,3 +439,35 @@ footer p,footer .wrap>a:last-child{font-size:.92rem;color:#c7d3dc}
  .head nav a{font-size:.855rem;padding:0}
 }
 @media(min-width:941px){.eg{min-height:6.2rem}}
+
+/* 4.2 — Real stories, evidence and transferable value */
+.target{flex-wrap:wrap;letter-spacing:0;column-gap:8px;row-gap:5px}
+.casestatus{display:inline-block;padding:3px 8px;border:1px solid #dbe5dc;border-radius:5px;background:#f2f6f0;color:#33584a;font-size:.81rem;font-weight:600;letter-spacing:0;line-height:1.5}
+.target .casestatus{margin-left:auto}
+.casechapter{border-bottom:1px solid var(--stroke);padding-bottom:18px}
+.casechapter h4{font-size:1.15rem;margin:8px 0 5px;color:var(--ink)}
+.casechapter p{font-size:1.02rem;line-height:1.82;color:#304451}
+.why dl{display:grid;gap:14px}
+.why dl dd{font-size:.98rem;line-height:1.72}
+.readerintro{max-width:35em;font-size:1rem;margin-top:.5rem}
+.nextstep{color:var(--jade);margin:1.25rem 0 .2rem}
+.decision .nextstep+p{margin-top:0}
+.threeaxe{border:1px solid #cfded8;border-radius:10px;background:linear-gradient(100deg,#e7f1ed,#f4f5ef);padding:18px 22px;margin-top:17px;display:flex;align-items:center;gap:24px}
+.threeaxe>strong{color:#184c45;max-width:13em;line-height:1.45}
+.threeaxe>div{display:grid;grid-template-columns:repeat(3,1fr);flex:1;gap:16px}
+.threeaxe span{font-weight:750;color:#176454;font-size:1.05rem;line-height:1.45;display:block}
+.threeaxe span+span{border-left:1px solid #bacfc7;padding-left:16px}
+.threeaxe small{display:block;color:#4e675e;font-weight:500;font-size:.92rem;margin-top:3px}
+.brainnote{margin:22px 0 0;padding:14px 0 0;border-top:1px solid #334857;color:#aebec9;font-size:.91rem;line-height:1.7}
+@media(max-width:720px){
+  .target .casestatus{margin-left:0}
+  .threeaxe{display:block;padding:16px}
+  .threeaxe>strong{max-width:none}
+  .threeaxe>div{gap:7px;margin-top:14px}
+  .threeaxe span+span{padding-left:8px}
+  .threeaxe small{font-size:.84rem}
+  .casechapter p{font-size:1rem}
+  .readerintro{font-size:.97rem}
+  .brainnote{margin-top:14px}
+}
+.caseproof{color:#536d5c;font-size:.91rem;line-height:1.6;margin:0 0 14px;border-left:3px solid #c5a16c;padding-left:10px}
