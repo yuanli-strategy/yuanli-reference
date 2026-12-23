@@ -15,9 +15,13 @@ function plan(idx,stage){
  setPressed(all('[data-pain]'),chosen);setPressed(all('[data-stage]'),phase);
  $('#toast').textContent='';$('#manual').hidden=true;
 }
+function brain(idx){
+ setPressed(all('[data-brain]'),idx);
+ show(all('.record'),idx);
+}
 function switchTo(idx){
  if(idx<0)return;
- show(entries,idx);
+ show(entries,idx);brain(idx);
  all('#switch a').forEach((a,j)=>{if(j===idx)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
  plan(idx,phase)
 }
@@ -55,15 +59,34 @@ all('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
  e.preventDefault();
  const id=a.getAttribute('href').slice(1);
- if(a.dataset.model!==undefined)plan(Number(a.dataset.model),phase);
+ if(a.dataset.model!==undefined){const m=Number(a.dataset.model);brain(m);plan(m,phase)}
  try{if(location.hash!=='#'+id)history.pushState(null,'','#'+id)}catch{}
  gotoSection(id)
+}));
+all('[data-dim]').forEach(b=>b.addEventListener('click',()=>{
+ const scope=b.closest('.comparepane'), idx=Number(b.dataset.dim);
+ setPressed(all('[data-dim]',scope),idx);
+ show(all('.hint',scope),idx);
+}));
+all('[data-brain]').forEach(b=>b.addEventListener('click',()=>{
+ // Preserve the reading position when the preceding case changes height.
+ const y=b.getBoundingClientRect().top;
+ switchTo(Number(b.dataset.brain));
+ window.scrollBy(0,b.getBoundingClientRect().top-y);
 }));
 all('[data-path]').forEach(b=>b.addEventListener('click',()=>path(b.closest('article'),Number(b.dataset.path))));
 all('[data-pain]').forEach(b=>b.addEventListener('click',()=>plan(Number(b.dataset.pain),phase)));
 all('[data-stage]').forEach(b=>b.addEventListener('click',()=>plan(chosen,Number(b.dataset.stage))));
 $('#copy').addEventListener('click',copy);$('#save').addEventListener('click',download);
 document.documentElement.classList.add('js');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>gotoSection(location.hash.slice(1)||'home'));
-if(location.hash)gotoSection(location.hash.slice(1));
+if(location.hash){
+ const original=location.hash.slice(1);
+ gotoSection(original);
+ // Account for native fragment scrolling after the page is parsed.
+ if(keys.includes(original))window.addEventListener('load',()=>{
+  if(location.hash==='#'+original)requestAnimationFrame(()=>gotoSection(original));
+ },{once:true});
+}
 })();
